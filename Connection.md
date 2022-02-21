@@ -11,7 +11,7 @@ const conn = new Connection({
 ```
 Creates a new `Connection` object.
 ### Parameters
-`c` - configuration object - optional
+`configuration` - configuration object - optional
 - `rtc` - configuration to be passed into the internal `RTCPeerConnection`. See [the `RTCPeerConnection` constructor](https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection/RTCPeerConnection) for a description.
 - `pingInterval` - time in milliseconds between checking ping time between clients - defaults to 1000 (1 second).
 - `disconnectTimeout` - time in milliseconds that the connection will wait before automatically closing the connection, effectively the maximum ping time before the connection closes - defaults to 1500 (1.5 seconds).
@@ -23,7 +23,7 @@ Creates a new `Connection` object.
 const id = Connection.generateRandomId();
 // id = "vxtk9n4vrteh"
 ```
-Generates a random ID, used internally for generating data channel names.
+Generates a random ID, used internally for generating data channel labels.
 #### Return Value
 `String` - the randomly generated ID
 
@@ -70,6 +70,8 @@ conn.init();
 Initializes the internal [`RTCPeerConnection`](https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection). Must be called once for every `Connection` object, as well as if the `Connection` object needs to be reused.
 
 It is recommended that all events are registered and data channels/streams are created **before** calling this. That makes sure events can fire as soon as the connection begins, and simplifies the signaling process as data channels/streams can be included in the initial signaling data instead of as renegotiation.
+
+Calling this will fire [the `connectionstatechange` event](#connectionstatechange).
 
 ### addTrack
 #### Usage
@@ -125,4 +127,101 @@ Removes a stream from the connection, effectively stops the broadcast of that st
 
 #### Parameters
 - `senders` - an array of [`RTCRtpSender`](https://developer.mozilla.org/en-US/docs/Web/API/RTCRtpSender)s associated with the stream - this is returned by [`addStream`](#addstream).
+
+### offer
+#### Usage
+```js
+const conn = new Connection(false);
+const offer = await conn.offer();
+// offer = {...}
+```
+Generates an offer object and applies it to the connection.
+
+#### Parameters
+- `renegotiate` - optional - should the connection restart the signaling process and forget previous signaling information.
+
+#### Return Value
+`Promise` - resolves with the offer object once it is ready.
+
+As renegotiation can also occur automatically, it is better to handle [the `offer` event](#offer-2) for signaling instead of relying on this return value.
+
+Calling this will fire [the `connectionstatechange` event](#connectionstatechange).
+
+### receiveOffer
+#### Usage
+```js
+const conn = new Connection();
+const answer = await conn.receiveOffer(offer);
+// answer = {...}
+```
+Applies a remote offer and generates and applies the answer to the connection.
+
+Calling this will fire [the `connectionstatechange` event](#connectionstatechange).
+
+#### Parameters
+- `offer` - the offer to apply
+
+#### Return Value
+`Promise` - resolves with the answer object once it is ready.
+
+As renegotiation can also occur automatically, it is better to handle [the `answer` event](#answer-2) for signaling instead of relying on this return value.
+
+### receiveAnswer
+#### Usage
+```js
+const conn = new Connection();
+conn.recieveAnswer(answer);
+```
+
+Applies a remote answer object to the connection.
+
+Calling this will fire [the `connectionstatechange` event](#connectionstatechange).
+
+#### Parameters
+- `answer` - the answer to apply
+
+### receiveIceCandidate
+#### Usage
+```js
+const conn = new Connection();
+conn.receiveIceCandidate(candidate);
+```
+
+Applies a remote ICE candidate to the connection.
+
+If this is called before the negotiation process begins, the ICE candidate is saved until negotiation begins.
+
+Calling this may fire [the `connectionstatechange` event](#connectionstatechange).
+
+#### Parameters
+- `candidate` - the ICE candidate to apply
+
+### createDataChannel
+#### Usage
+```js
+const conn = new Connection();
+const dataChannel = conn.createDataChannel("label");
+// dataChannel = DataChannel
+```
+
+Creates a data channel to be broadcast over the connection.
+
+Calling this will fire [the `datachannel` event](#datachannel).
+
+#### Parameters
+- `label` - optional - unique string used to identify the data channel - defaults to string generates by [`Connection.generateRandomId`](#generaterandomid)
+
+#### Return Value
+[`DataChannel`](./DataChannel) - the newly created data channel
+
+### close
+#### Usage
+```js
+const conn = new Connection();
+conn.close();
+```
+Closes the connection.
+
+Calling this will fire [the `connectionstatechange` event](#connectionstatechange).
+
 ## Events
