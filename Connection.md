@@ -1,12 +1,128 @@
 `Connection` extends and inherits from [EventTarget](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget)
 
 ## Constructor
+### Usage
 ```js
-new Connection(c)
+const conn = new Connection({
+  rtc: {...},
+  pingInterval: 1000,
+  disconnectTimeout: 1500
+});
 ```
-
+Creates a new `Connection` object.
 ### Parameters
 `c` - configuration object - optional
 - `rtc` - configuration to be passed into the internal `RTCPeerConnection`. See [the `RTCPeerConnection` constructor](https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection/RTCPeerConnection) for a description.
 - `pingInterval` - time in milliseconds between checking ping time between clients - defaults to 1000 (1 second).
-- `disconnectTimeout` - 
+- `disconnectTimeout` - time in milliseconds that the connection will wait before automatically closing the connection, effectively the maximum ping time before the connection closes - defaults to 1500 (1.5 seconds).
+
+## Static Methods
+### generateRandomId
+#### Usage
+```js
+const id = Connection.generateRandomId();
+// id = "vxtk9n4vrteh"
+```
+Generates a random ID, used internally for generating data channel names.
+#### Return Value
+`String` - the randomly generated ID
+
+## Properties
+### connectionState
+#### Usage
+```js
+const conn = new Connection();
+const state = conn.connectionState;
+// state = "closed"
+```
+The current state of the connection.
+
+Use [the `connectionstatechange` event](#connectionstatechange) to detect when this value changes.
+#### Possible Values
+- `"closed"` - the connection is not connected or in the process of connecting
+- `"awaiting-offer"` - the connection is waiting for an offer, either created using [`offer`](#offer) or received using [`receiveOffer`](#receiveoffer).
+- `"awaiting-answer"` - the connection is waiting for an answer to be received using [`receiveAnswer`](#receiveanswer).
+- `"negotiating"` - the connection is waiting for enough ICE candidates to be exchanged for a successful connection.
+- `"ice-failed"` - the connection cannot be made as there are no ICE candidates compatible with both ends of the connection.
+- `"connected"` - the connection is connected and stable, and can be used to transmit information.
+
+### ping
+#### Usage
+```js
+const conn = new Connection();
+const ping = conn.ping;
+// ping = 1
+```
+The round-trip time in milliseconds between the two ends of the connection.
+
+Use [the `pingchange` event](#pingchange) to detect when this value changes.
+#### Possible Values
+- A `Number` - the round-trip time in milliseconds between the two ends of the connection.
+- `null` - no ping is available - this could mean the connection is not established, or the initial ping calculation has not completed yet
+
+## Methods
+### init
+#### Usage
+```js
+const conn = new Connection();
+conn.init();
+```
+Initializes the internal [`RTCPeerConnection`](https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection). Must be called once for every `Connection` object, as well as if the `Connection` object needs to be reused.
+
+It is recommended that all events are registered and data channels/streams are created **before** calling this. That makes sure events can fire as soon as the connection begins, and simplifies the signaling process as data channels/streams can be included in the initial signaling data instead of as renegotiation.
+
+### addTrack
+#### Usage
+```js
+const conn = new Connection();
+const sender = conn.addTrack(track, stream);
+// sender = RTCRtpSender
+```
+Adds a [`MediaStreamTrack`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamTrack) to be broadcast over the connection.
+
+Calling this after the signaling process has started will trigger renegotiation.
+#### Parameters
+- `track` - the [`MediaStreamTrack`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamTrack) to broadcast
+- `stream` - the [`MediaStream`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream) that the track belongs to - if broadcasting multiple tracks from the same stream, using [`addStream`](#addstream) may be easier.
+
+#### Return Value
+[`RTCRtpSender`](https://developer.mozilla.org/en-US/docs/Web/API/RTCRtpSender) - the sender used to send this track - pass this to [`removeTrack`](#removetrack) to stop broadcasting the track.
+
+### removeTrack
+#### Usage
+```js
+const conn = new Connection();
+conn.removeTrack(track);
+```
+Removes a track from the connection, effectively stops the broadcast of that track.
+
+#### Parameters
+- `sender` - the [`RTCRtpSender`](https://developer.mozilla.org/en-US/docs/Web/API/RTCRtpSender) associated with the track - this is returned by [`addTrack`](#addtrack).
+
+### addStream
+#### Usage
+```js
+const conn = new Connection();
+const senders = conn.addStream(stream);
+// senders = [RTCRtpSender, ...]
+```
+Adds all of the tracks in a [`MediaStream`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream) to be broadcast over the connection.
+
+Calling this after the signaling process has started will trigger renegotiation.
+#### Parameters
+- `stream` - the [`MediaStream`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream) to broadcast
+
+#### Return Value
+[`[RTCRtpSender, ...]`](https://developer.mozilla.org/en-US/docs/Web/API/RTCRtpSender) - an array of sender objects used to send the stream - pass this to [`removeStream`](#removestream) to stop broadcasting the stream.
+
+### removeStream
+#### Usage
+```js
+const conn = new Connection();
+conn.removeStream(sender);
+```
+Removes a stream from the connection, effectively stops the broadcast of that stream.
+
+#### Parameters
+- `senders` - an array of [`RTCRtpSender`](https://developer.mozilla.org/en-US/docs/Web/API/RTCRtpSender)s associated with the stream - this is returned by [`addStream`](#addstream).
+## Events
