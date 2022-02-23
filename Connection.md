@@ -143,7 +143,7 @@ Generates an offer object and applies it to the connection.
 #### Return Value
 `Promise` - resolves with the offer object once it is ready.
 
-As renegotiation can also occur automatically, it is better to handle [the `offer` event](#offer-2) for signaling instead of relying on this return value.
+As renegotiation can also occur automatically, it is better to handle [the `offer` event](#offer-1) for signaling instead of relying on this return value.
 
 Calling this will fire [the `connectionstatechange` event](#connectionstatechange).
 
@@ -164,7 +164,7 @@ Calling this will fire [the `connectionstatechange` event](#connectionstatechang
 #### Return Value
 `Promise` - resolves with the answer object once it is ready.
 
-As renegotiation can also occur automatically, it is better to handle [the `answer` event](#answer-2) for signaling instead of relying on this return value.
+As renegotiation can also occur automatically, it is better to handle [the `answer` event](#answer-1) for signaling instead of relying on this return value.
 
 ### receiveAnswer
 #### Usage
@@ -225,3 +225,123 @@ Closes the connection.
 Calling this will fire [the `connectionstatechange` event](#connectionstatechange).
 
 ## Events
+### `connectionstatechange`
+```js
+const conn = new Connection();
+conn.addEventListener("connectionstatechange", e => {
+  // e = ConnectionStateChangeEvent
+});
+```
+
+Fires whenever [the `connectionState` property](#connectionstate) changes.
+
+Event listener is called with a [ConnectionStateChangeEvent](./ConnectionStateChangeEvent) object.
+
+### `candidatediscovered`
+```js
+const conn = new Connection();
+conn.addEventListener("candidatediscovered", e => {
+  // e = CandidateDiscovedEvent
+});
+```
+
+Fires whenever a new ICE candidate is discovered.
+
+Event listener is called with a [CandidateDiscoveredEvent](./CandidateDiscoveredEvent) object.
+
+### `allcandidatesdiscovered`
+```js
+const conn = new Connection();
+conn.addEventListener("allcandidatesdiscovered", e => {
+  // e = AllCandidatesDiscovedEvent
+});
+```
+
+Fires whenever all ICE candidates are discovered during a negotiation cycle. This event can fire multiple times per connection if renegotiation occurs.
+
+Event listener is called with a [AllCandidatesDiscoveredEvent](./AllCandidatesDiscoveredEvent) object.
+
+### `datachannel`
+```js
+const conn = new Connection();
+conn.addEventListener("datachannel", e => {
+  // e = DataChannelEvent
+});
+```
+
+Fires whenever a new data channel is created, either remotely or locally using [`Connection.prototype.createDataChannel`](#createdatachannel).
+
+Event listener is called with a [DataChannelEvent](./DataChannelEvent) object.
+
+### `negotiate`
+```js
+const conn = new Connection();
+conn.addEventListener("negotiate", e => {
+  // e = NegotiateEvent
+});
+```
+
+Fires whenever renegotiation occurs.
+
+Event listener is called with a [NegotiateEvent](./NegotiateEvent) object.
+
+### `streamadded`
+```js
+const conn = new Connection();
+conn.addEventListener("streamadded", e => {
+  // e = StreamAddedEvent
+});
+```
+
+Fires whenever a new stream is received.
+
+Event listener is called with a [StreamAddedEvent](./StreamAddedEvent) object.
+
+
+### `answer`
+```js
+const conn = new Connection();
+conn.addEventListener("answer", e => {
+  // e = AnswerEvent
+});
+```
+
+Fires whenever an answer is generated.
+
+Event listener is called with an [AnswerEvent](./AnswerEvent) object.
+
+### `offer`
+```js
+const conn = new Connection();
+conn.addEventListener("offer", e => {
+  // e = OfferEvent
+});
+```
+
+Fires whenever an offer is generated.
+
+Event listener is called with an [OfferEvent](./OfferEvent) object.
+
+### `pingchange`
+```js
+const conn = new Connection();
+conn.addEventListener("pingchange", e => {
+  // e = PingChangeEvent
+});
+```
+
+Fires whenever [the `ping` property](#ping) changes.
+
+Event listener is called with a [PingChangeEvent](./PingChangeEvent) object.
+
+### `icecandidateerror`
+```js
+const conn = new Connection();
+conn.addEventListener("icecandidateerror", e => {
+  // e = IceCandidateErrorEvent
+});
+```
+
+Fires whenever an error occurs while generating ICE candidates.
+
+Event listener is called with a [IceCandidateErrorEvent](./IceCandidateErrorEvent) object.
