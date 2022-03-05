@@ -269,7 +269,7 @@ conn.addEventListener("datachannel", e => {
 });
 ```
 
-Fires whenever a new data channel is created, either remotely or locally using [`Connection.prototype.createDataChannel`](#createdatachannel).
+Fires whenever a new data channel is created, either remotely or locally using [`createDataChannel`](#createdatachannel).
 
 Event listener is called with a [DataChannelEvent](./DataChannelEvent) object.
 
