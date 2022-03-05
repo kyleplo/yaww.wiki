@@ -43,8 +43,6 @@ The reason that the connection state changed.
 - `"connected"` - the connection has been established.
 - `"disconnected"` - the connection has been broken.
 - `"internal-disconnected"` - the internal data channel (currently only used for ping calculations) has been broken.
-- `"error"` - some form of error has occurred. More information is usually in the console.
-- `"internal-error"` - some form of error has occurred within the internal data channel.
 - `"signaling"` - additional signaling information has been applied.
 - `"ice-failed"` - the connection cannot be made as there are no ICE candidates compatible with both ends of the connection.
 - `"timeout"` - the connection has not been responsive for the defined timeout (see [the `Connection` constructor](./Connection#parameters))
