@@ -3,46 +3,40 @@
 ## Constructor
 ### Usage
 ```js
-const evt = new ConnectionStateChangeEvent("closed", "disconnected");
+const evt = new ConnectionStateChangeEvent("open", "opened", target);
 ```
 
 Creates a new `ConnectionStateChangeEvent` object.
 ### Parameters
 - `connectionState` - the state that the connection changed to.
 - `reason` - the reason that the connection state changed.
+- `target` - the object that this event is targeting.
 
 ## Properties
 ### connectionState
 #### Usage
 ```js
-const evt = new ConnectionStateChangeEvent("closed", "disconnected");
+const evt = new ConnectionStateChangeEvent("open", "opened", target);
 const state = evt.connectionState;
-// state = "closed"
+// state = "open"
 ```
 
 The state that the connection changed to.
 
 #### Possible Values
-- `"closed"` - the connection is not connected or in the process of connecting
-- `"awaiting-offer"` - the connection is waiting for an offer, either created using [`offer`](./Connection#offer) or received using [`receiveOffer`](./Connection#receiveoffer).
-- `"awaiting-answer"` - the connection is waiting for an answer to be received using [`receiveAnswer`](./Connection#receiveanswer).
-- `"negotiating"` - the connection is waiting for enough ICE candidates to be exchanged for a successful connection.
-- `"connected"` - the connection is connected and stable, and can be used to transmit information.
+- `"open"` - the connection is connected and stable, and can be used to transmit information.
+- `"closed"` - the connection is not connected or in the process of connecting.
 
 ### reason
 #### Usage
 ```js
-const evt = new ConnectionStateChangeEvent("closed", "disconnected");
+const evt = new ConnectionStateChangeEvent("open", "opened", target);
 const reason = evt.reason;
-// reason = "disconnected"
+// reason = "opened"
 ```
 
 The reason that the connection state changed.
 
 #### Possible Values
-- `"connected"` - the connection has been established.
-- `"disconnected"` - the connection has been broken.
-- `"internal-disconnected"` - the internal data channel (currently only used for ping calculations) has been broken.
-- `"signaling"` - additional signaling information has been applied.
-- `"ice-failed"` - the connection cannot be made as there are no ICE candidates compatible with both ends of the connection.
-- `"timeout"` - the connection has not been responsive for the defined timeout (see [the `Connection` constructor](./Connection#parameters))
+- `"opened"` - the connection has been established.
+- `"closed"` - the connection has been broken.
