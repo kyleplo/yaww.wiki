@@ -28,23 +28,22 @@ Generates a random ID, used internally for generating data channel labels.
 `String` - the randomly generated ID
 
 ## Properties
-### connectionState
+### signalingState
 #### Usage
 ```js
 const conn = new Connection();
-const state = conn.connectionState;
+const state = conn.signalingState;
 // state = "closed"
 ```
-The current state of the connection.
+The current state of the connection's signaling process.
 
-Use [the `connectionstatechange` event](#connectionstatechange) to detect when this value changes.
+Use [the `signalingstatechange` event](#signalingstatechange) to detect when this value changes.
 #### Possible Values
-- `"closed"` - the connection is not connected or in the process of connecting
+- `"closed"` - the connection is not connected and not in the process of negotiation.
 - `"awaiting-offer"` - the connection is waiting for an offer, either created using [`offer`](#offer) or received using [`receiveOffer`](#receiveoffer).
 - `"awaiting-answer"` - the connection is waiting for an answer to be received using [`receiveAnswer`](#receiveanswer).
 - `"negotiating"` - the connection is waiting for enough ICE candidates to be exchanged for a successful connection.
-- `"ice-failed"` - the connection cannot be made as there are no ICE candidates compatible with both ends of the connection.
-- `"connected"` - the connection is connected and stable, and can be used to transmit information.
+- `"complete"` - the connection is connected and not in the process of negotiation.
 
 ### ping
 #### Usage
@@ -71,7 +70,7 @@ Initializes the internal [`RTCPeerConnection`](https://developer.mozilla.org/en-
 
 It is recommended that all events are registered and data channels/streams are created **before** calling this. That makes sure events can fire as soon as the connection begins, and simplifies the signaling process as data channels/streams can be included in the initial signaling data instead of as renegotiation.
 
-Calling this will fire [the `connectionstatechange` event](#connectionstatechange).
+Calling this will fire [the `signalingstatechange` event](#signalingstatechange).
 
 ### addTrack
 #### Usage
@@ -145,7 +144,7 @@ Generates an offer object and applies it to the connection.
 
 As renegotiation can also occur automatically, it is better to handle [the `offer` event](#offer-1) for signaling instead of relying on this return value.
 
-Calling this will fire [the `connectionstatechange` event](#connectionstatechange).
+Calling this will fire [the `signalingstatechange` event](#signalingstatechange).
 
 ### receiveOffer
 #### Usage
@@ -156,7 +155,7 @@ const answer = await conn.receiveOffer(offer);
 ```
 Applies a remote offer and generates and applies the answer to the connection.
 
-Calling this will fire [the `connectionstatechange` event](#connectionstatechange).
+Calling this will fire [the `signalingstatechange` event](#signalingstatechange).
 
 #### Parameters
 - `offer` - the offer to apply
@@ -175,7 +174,7 @@ conn.recieveAnswer(answer);
 
 Applies a remote answer object to the connection.
 
-Calling this will fire [the `connectionstatechange` event](#connectionstatechange).
+Calling this will fire [the `signalingstatechange` event](#signalingstatechange).
 
 #### Parameters
 - `answer` - the answer to apply
@@ -191,7 +190,7 @@ Applies a remote ICE candidate to the connection.
 
 If this is called before the negotiation process begins, the ICE candidate is saved until negotiation begins.
 
-Calling this may fire [the `connectionstatechange` event](#connectionstatechange).
+Calling this will fire [the `signalingstatechange` event](#signalingstatechange).
 
 #### Parameters
 - `candidate` - the ICE candidate to apply
@@ -222,20 +221,20 @@ conn.close();
 ```
 Closes the connection.
 
-Calling this will fire [the `connectionstatechange` event](#connectionstatechange).
+Calling this will fire [the `signalingstatechange` event](#signalingstatechange).
 
 ## Events
-### `connectionstatechange`
+### `signalingstatechange`
 ```js
 const conn = new Connection();
-conn.addEventListener("connectionstatechange", e => {
-  // e = ConnectionStateChangeEvent
+conn.addEventListener("signalingstatechange", e => {
+  // e = SignalingStateChangeEvent
 });
 ```
 
-Fires whenever [the `connectionState` property](#connectionstate) changes.
+Fires whenever [the `signalingState` property](#signalingstate) changes.
 
-Event listener is called with a [ConnectionStateChangeEvent](./ConnectionStateChangeEvent) object.
+Event listener is called with a [SignalingStateChangeEvent](./SignalingStateChangeEvent) object.
 
 ### `candidatediscovered`
 ```js
