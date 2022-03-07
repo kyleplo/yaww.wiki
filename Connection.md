@@ -169,7 +169,7 @@ As renegotiation can also occur automatically, it is better to handle [the `answ
 #### Usage
 ```js
 const conn = new Connection();
-conn.recieveAnswer(answer);
+conn.receiveAnswer(answer);
 ```
 
 Applies a remote answer object to the connection.
@@ -178,6 +178,19 @@ Calling this will fire [the `signalingstatechange` event](#signalingstatechange)
 
 #### Parameters
 - `answer` - the answer to apply
+
+### receiveSignal
+#### Usage
+```js
+const conn = new Connection();
+conn.receiveSignal(signal);
+```
+
+Applies a remote answer signaling object of either type to the connection.
+
+Calling this will fire [the `signalingstatechange` event](#signalingstatechange).
+
+See [`receiveOffer`](#receiveoffer) and [`receiveAnswer`](#receiveanswer) for parameters and return value.
 
 ### receiveIceCandidate
 #### Usage
