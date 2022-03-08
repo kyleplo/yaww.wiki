@@ -6,7 +6,8 @@
 const conn = new Connection({
   rtc: {...},
   pingInterval: 1000,
-  disconnectTimeout: 1500
+  disconnectTimeout: 1500,
+  negotiateOverDataChannel: true
 });
 ```
 Creates a new `Connection` object.
@@ -15,6 +16,7 @@ Creates a new `Connection` object.
 - `rtc` - configuration to be passed into the internal `RTCPeerConnection`. See [the `RTCPeerConnection` constructor](https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection/RTCPeerConnection) for a description.
 - `pingInterval` - time in milliseconds between checking ping time between clients - defaults to 1000 (1 second).
 - `disconnectTimeout` - time in milliseconds that the connection will wait before automatically closing the connection, effectively the maximum ping time before the connection closes - defaults to 1500 (1.5 seconds).
+- `negotiateOverDataChannel` - allows the sending of signaling messages over the internal data channel if it is open - events will not be fired for signals handled by this - defaults to true.
 
 ## Static Methods
 ### generateRandomId
