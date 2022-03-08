@@ -59,6 +59,18 @@ Use [the `pingchange` event](#pingchange) to detect when this value changes.
 - A `Number` - the round-trip time in milliseconds between the two ends of the connection.
 - `null` - no ping is available - this could mean the connection is not established, or the initial ping calculation has not completed yet
 
+### polite
+#### Usage
+```js
+const conn = new Connection();
+// conn.polite = true
+conn.offer();
+// conn.polite = false
+```
+Whether this end of the connection is considered "polite" or not for ["perfect (re)negotiation"](https://developer.mozilla.org/en-US/docs/Web/API/WebRTC_API/Perfect_negotiation). Will be `true` on one end and `false` on the other end.
+
+When setting this, make sure it is updated on both ends of the connection.
+
 ## Methods
 ### init
 #### Usage
@@ -69,8 +81,6 @@ conn.init();
 Initializes the internal [`RTCPeerConnection`](https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection). Must be called once for every `Connection` object, as well as if the `Connection` object needs to be reused.
 
 It is recommended that all events are registered and data channels/streams are created **before** calling this. That makes sure events can fire as soon as the connection begins, and simplifies the signaling process as data channels/streams can be included in the initial signaling data instead of as renegotiation.
-
-Calling this will fire [the `signalingstatechange` event](#signalingstatechange).
 
 ### addTrack
 #### Usage
@@ -144,8 +154,6 @@ Generates an offer object and applies it to the connection.
 
 As renegotiation can also occur automatically, it is better to handle [the `offer` event](#offer-1) for signaling instead of relying on this return value.
 
-Calling this will fire [the `signalingstatechange` event](#signalingstatechange).
-
 ### receiveOffer
 #### Usage
 ```js
@@ -154,8 +162,6 @@ const answer = await conn.receiveOffer(offer);
 // answer = {...}
 ```
 Applies a remote offer and generates and applies the answer to the connection.
-
-Calling this will fire [the `signalingstatechange` event](#signalingstatechange).
 
 #### Parameters
 - `offer` - the offer to apply
@@ -174,8 +180,6 @@ conn.receiveAnswer(answer);
 
 Applies a remote answer object to the connection.
 
-Calling this will fire [the `signalingstatechange` event](#signalingstatechange).
-
 #### Parameters
 - `answer` - the answer to apply
 
@@ -187,8 +191,6 @@ conn.receiveSignal(signal);
 ```
 
 Applies a remote answer signaling object of either type to the connection.
-
-Calling this will fire [the `signalingstatechange` event](#signalingstatechange).
 
 See [`receiveOffer`](#receiveoffer) and [`receiveAnswer`](#receiveanswer) for parameters and return value.
 
@@ -203,8 +205,6 @@ Applies a remote ICE candidate to the connection.
 
 If this is called before the negotiation process begins, the ICE candidate is saved until negotiation begins.
 
-Calling this will fire [the `signalingstatechange` event](#signalingstatechange).
-
 #### Parameters
 - `candidate` - the ICE candidate to apply
 
@@ -217,8 +217,6 @@ const dataChannel = conn.createDataChannel("label");
 ```
 
 Creates a data channel to be broadcast over the connection.
-
-Calling this will fire [the `datachannel` event](#datachannel).
 
 #### Parameters
 - `label` - optional - unique string used to identify the data channel - defaults to string generates by [`Connection.generateRandomId`](#generaterandomid)
@@ -233,8 +231,6 @@ const conn = new Connection();
 conn.close();
 ```
 Closes the connection.
-
-Calling this will fire [the `signalingstatechange` event](#signalingstatechange).
 
 ## Events
 ### `signalingstatechange`
@@ -333,6 +329,18 @@ conn.addEventListener("offer", e => {
 Fires whenever an offer is generated.
 
 Event listener is called with an [OfferEvent](./OfferEvent) object.
+
+### `signal`
+```js
+const conn = new Connection();
+conn.addEventListener("signal", e => {
+  // e = OfferEvent
+});
+```
+
+Fires whenever an offer or answer is generated.
+
+Event listener is called with a [SignalEvent](./SignalEvent) object.
 
 ### `pingchange`
 ```js
