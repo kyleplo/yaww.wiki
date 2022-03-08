@@ -15,5 +15,6 @@ For an introduction to YAWW, see [the README](https://github.com/kyleplo/yaww#re
 - [NegotiateEvent](https://github.com/kyleplo/yaww/wiki/NegotiateEvent)
 - [OfferEvent](https://github.com/kyleplo/yaww/wiki/OfferEvent)
 - [PingChangeEvent](https://github.com/kyleplo/yaww/wiki/PingChangeEvent)
+- [SignalEvent](https://github.com/kyleplo/yaww/wiki/SignalEvent)
 - [SignalingStateChangeEvent](https://github.com/kyleplo/yaww/wiki/SignalingStateChangeEvent)
 - [StreamAddedEvent](https://github.com/kyleplo/yaww/wiki/StreamAddedEvent)
