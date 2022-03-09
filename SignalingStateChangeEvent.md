@@ -24,7 +24,7 @@ const state = evt.connectionState;
 The state that the connection changed to.
 
 #### Possible Values
-- `"closed"` - the connection is not connected and not in the process of negotiation.
+- `"closed"` - the connection is not connected and not in the process of negotiation - if `reason` is set to `closed` or `reconnect-timeout`, this is a permanent condition.
 - `"awaiting-offer"` - the connection is waiting for an offer, either created using [`offer`](./Connection#offer) or received using [`receiveOffer`](./Connection#receiveoffer).
 - `"awaiting-answer"` - the connection is waiting for an answer to be received using [`receiveAnswer`](./Connection#receiveanswer).
 - `"negotiating"` - the connection is waiting for enough ICE candidates to be exchanged for a successful connection.
