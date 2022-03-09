@@ -7,7 +7,9 @@ const conn = new Connection({
   rtc: {...},
   pingInterval: 1000,
   disconnectTimeout: 1500,
-  negotiateOverDataChannel: true
+  negotiateOverDataChannel: true,
+  reconnectDelay: 1000,
+  reconnectTimeout: 5000
 });
 ```
 Creates a new `Connection` object.
@@ -17,6 +19,8 @@ Creates a new `Connection` object.
 - `pingInterval` - time in milliseconds between checking ping time between clients - defaults to 1000 (1 second).
 - `disconnectTimeout` - time in milliseconds that the connection will wait before automatically closing the connection, effectively the maximum ping time before the connection closes - defaults to 1500 (1.5 seconds).
 - `negotiateOverDataChannel` - allows the sending of signaling messages over the internal data channel if it is open - events will not be fired for signals handled by this - defaults to true.
+- `reconnectDelay` - time in milliseconds between disconnection and attempting to reconnect - defaults to 1000 (1 second), may need to be increased for slower signaling servers.
+- `reconnectTimeout` - time in milliseconds between disconnection and declaring the connection permanently closed - defaults to 5000 (5 seconds), may need to be increased for slowing signaling servers.
 
 ## Static Methods
 ### generateRandomId
@@ -45,6 +49,7 @@ Use [the `signalingstatechange` event](#signalingstatechange) to detect when thi
 - `"awaiting-offer"` - the connection is waiting for an offer, either created using [`offer`](#offer) or received using [`receiveOffer`](#receiveoffer).
 - `"awaiting-answer"` - the connection is waiting for an answer to be received using [`receiveAnswer`](#receiveanswer).
 - `"negotiating"` - the connection is waiting for enough ICE candidates to be exchanged for a successful connection.
+- `"reconnecting"` - the connection is not connected and is waiting to be reconnected.
 - `"complete"` - the connection is connected and not in the process of negotiation.
 
 ### ping
@@ -283,6 +288,18 @@ Fires whenever a new data channel is created, either remotely or locally using [
 
 Event listener is called with a [DataChannelEvent](./DataChannelEvent) object.
 
+### `beforenegotiate`
+```js
+const conn = new Connection();
+conn.addEventListener("beforenegotiate", e => {
+  // e = BeforeNegotiateEvent
+});
+```
+
+Fires before normal negotiation occurs. Use this event to register data channels and streams.
+
+Event listener is called with a [BeforeNegotiateEvent](./BeforeNegotiateEvent) object.
+
 ### `negotiate`
 ```js
 const conn = new Connection();
@@ -291,7 +308,7 @@ conn.addEventListener("negotiate", e => {
 });
 ```
 
-Fires whenever renegotiation occurs.
+Fires whenever (re)negotiation occurs.
 
 Event listener is called with a [NegotiateEvent](./NegotiateEvent) object.
 
