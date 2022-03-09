@@ -28,6 +28,7 @@ The state that the connection changed to.
 - `"awaiting-offer"` - the connection is waiting for an offer, either created using [`offer`](./Connection#offer) or received using [`receiveOffer`](./Connection#receiveoffer).
 - `"awaiting-answer"` - the connection is waiting for an answer to be received using [`receiveAnswer`](./Connection#receiveanswer).
 - `"negotiating"` - the connection is waiting for enough ICE candidates to be exchanged for a successful connection.
+- `"reconnecting"` - the connection is not connected and is waiting to be reconnected.
 - `"complete"` - the connection is connected and not in the process of negotiation.
 
 ### reason
@@ -55,6 +56,7 @@ The reason that the connection state changed.
 - `"remote-internal-opened"` - the remote internal data channel has been opened, indicating that the negotiation has been completed.
 - `"remote-internal-closed"` - the remote internal data channel has been closed, indicating that the connection is no longer connected.
 - `"remote-internal-timeout"` - no communication has occurred over the local internal data channel within the configured timeout, indicating that the connection is no longer connection.
+- `"reconnection"` - the connection has been disconnected unintentionally and is trying to reconnect.
 - `"reconnect-timeout"` - reconnection has not occurred within the configured timeout, indicating that the other end of the connection is no longer reachable.
 - `"disconnected"` - the browser has detected that the connection is no longer connected.
 - `"closed"` - the connection has been closed intentionally.
