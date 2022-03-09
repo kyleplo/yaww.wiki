@@ -41,6 +41,7 @@ const reason = evt.reason;
 The reason that the connection state changed.
 
 #### Possible Values
+- `"init"` - the connection was (re)initiated.
 - `"signaling-begin"` - the signaling process has started.
 - `"local-description-received"` - the local description has been received, indicating that the connection is ready to accept the remote description.
 - `"remote-description-received"` - the remote description has been received, indicating that the connection to negotiate.
@@ -50,8 +51,10 @@ The reason that the connection state changed.
 - `"negotiation-failed"` - no valid ICE candidates could be found, indicating that the connection is impossible with the current configuration and network conditions.
 - `"local-internal-opened"` - the local internal data channel has been opened, indicating that negotiation has been completed.
 - `"local-internal-closed"` - the local internal data channel has been closed, indicating that the connection is no longer connected.
+- `"local-internal-timeout"` - no communication has occurred over the local internal data channel within the configured timeout, indicating that the connection is no longer connection.
 - `"remote-internal-opened"` - the remote internal data channel has been opened, indicating that the negotiation has been completed.
 - `"remote-internal-closed"` - the remote internal data channel has been closed, indicating that the connection is no longer connected.
-- `"timeout"` - no communication has occurred over the internal data channel within the configured timeout, indicating that the connection is no longer connection.
+- `"remote-internal-timeout"` - no communication has occurred over the local internal data channel within the configured timeout, indicating that the connection is no longer connection.
+- `"reconnect-timeout"` - reconnection has not occurred within the configured timeout, indicating that the other end of the connection is no longer reachable.
 - `"disconnected"` - the browser has detected that the connection is no longer connected.
 - `"closed"` - the connection has been closed intentionally.
