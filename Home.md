@@ -17,7 +17,6 @@ For an introduction to YAWW, see [the README](https://github.com/kyleplo/yaww#re
 - [DataChannelEvent](https://github.com/kyleplo/yaww/wiki/DataChannelEvent)
 - [DataMessageEvent](https://github.com/kyleplo/yaww/wiki/DataMessageEvent)
 - [IceCandidateErrorEvent](https://github.com/kyleplo/yaww/wiki/IceCandidateErrorEvent)
-- [NegotiateEvent](https://github.com/kyleplo/yaww/wiki/NegotiateEvent)
 - [OfferEvent](https://github.com/kyleplo/yaww/wiki/OfferEvent)
 - [PingChangeEvent](https://github.com/kyleplo/yaww/wiki/PingChangeEvent)
 - [SignalEvent](https://github.com/kyleplo/yaww/wiki/SignalEvent)
