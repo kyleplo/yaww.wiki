@@ -70,3 +70,116 @@ While this is it for what YAWW does in terms of signaling, there is much more yo
 - What protocol will you use to transfer the data?
 - What information will users use to connect? - Will you provide some form of ID or link?
 - How will your signaling server respond if one user disconnects?
+
+## How the Demo Signaling Server Works
+```js
+const ws = require("ws");
+const wss = new ws.Server({port: 7071});
+
+var connections = {};
+```
+
+The signaling server included in several of the YAWW demos is a simple example of a signaling server, written in Node.js, using WebSockets as a transport. It works by maintaining a database of all connected users, and their session descriptions and ICE candidates. An `Object` is used as a database for this demonstration, in a real scenario a proper database should be used.
+
+```js
+wss.on("connection", s => {
+    const randomId = Date.now().toString(36).slice(-3) + Math.random().toString(36).slice(-3);
+    connections[randomId] = {
+        id: randomId,
+        socket: s,
+        candidates: [],
+        sdp: "",
+        peer: ""
+    }
+    s.send(JSON.stringify({
+        type: "id",
+        data: randomId
+    }));
+```
+
+The majority of the signaling server's code is enclosed in the WebSocket's `connection` event handler. The connection is assigned a random ID, and then added to the database. The ID is sent back to the new connection, as the other peer will need that ID to make a connection.
+
+```js
+    s.on("message", ms => {
+        const m = JSON.parse(ms);
+        if(m.type === "iceCandidate"){
+           if(connections[randomId].peer){
+               connections[connections[randomId].peer].socket.send(JSON.stringify({
+                   type: "iceCandidate",
+                   data: m.data
+               }));
+           }else{
+               connections[randomId].candidates.push(m.data);
+           }
+        }else if(m.type === "sdp"){
+            if(connections[randomId].peer){
+                connections[connections[randomId].peer].socket.send(JSON.stringify({
+                    type: "sdp",
+                    data: m.data
+                }))
+            }else{
+                connections[randomId].sdp = m.data;
+            }
+```
+
+When a message is received over the WebSocket, the server determines the type of message and takes the appropriate action. When an ICE candidate or session description is received, the information is sent to the other peer if it exists, or saved in the database to be sent later.
+
+```js
+        }else if(m.type === "join"){
+            if(connections[m.data] && !connections[m.data].peer){
+                connections[randomId].peer = m.data;
+                connections[m.data].peer = randomId;
+
+                if(connections[randomId].candidates){
+                    connections[randomId].candidates.forEach(c => {
+                        connections[m.data].socket.send(JSON.stringify({
+                            type: "iceCandidate",
+                            data: c
+                        }))
+                    });
+                    connections[randomId].candidates = [];
+                }
+                if(connections[randomId].sdp){
+                    connections[m.data].socket.send(JSON.stringify({
+                        type: "sdp",
+                        data: connections[randomId].sdp
+                    }));
+                    connections[randomId].sdp = "";
+                }
+
+                if(connections[m.data].candidates){
+                    connections[m.data].candidates.forEach(c => {
+                        connections[randomId].socket.send(JSON.stringify({
+                            type: "iceCandidate",
+                            data: c
+                        }))
+                    });
+                    connections[m.data].candidates = [];
+                }
+                if(connections[m.data].sdp){
+                    connections[randomId].socket.send(JSON.stringify({
+                        type: "sdp",
+                        data: connections[m.data].sdp
+                    }));
+                    connections[m.data].sdp = "";
+                }
+            }
+        }
+```
+
+When a peer requests to join another peer, the peers are added to each others' database entries, and their cached signaling information, if any is exchanged.
+
+```js
+    s.on("close", () => {
+        if(connections[randomId].peer){
+            const peer = connections[connections[randomId].peer];
+            peer.peer = "";
+            peer.candidates = [];
+            peer.sdp = "";
+        }
+        delete connections[randomId];
+    });
+});
+```
+
+When a connection is closed, the connection is deleted from the database. If that connection had a connected peer, the peer's entry is reset, although not deleted so that a new connection can be made.
