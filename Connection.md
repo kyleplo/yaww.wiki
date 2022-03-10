@@ -300,18 +300,6 @@ Fires before normal negotiation occurs. Use this event to register data channels
 
 Event listener is called with a [BeforeNegotiateEvent](./BeforeNegotiateEvent) object.
 
-### `negotiate`
-```js
-const conn = new Connection();
-conn.addEventListener("negotiate", e => {
-  // e = NegotiateEvent
-});
-```
-
-Fires whenever (re)negotiation occurs.
-
-Event listener is called with a [NegotiateEvent](./NegotiateEvent) object.
-
 ### `streamadded`
 ```js
 const conn = new Connection();
