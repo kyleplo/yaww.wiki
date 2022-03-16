@@ -3,25 +3,25 @@
 ## Constructor
 ### Usage
 ```js
-const evt = new ConnectionStateChangeEvent("closed", "disconnected", target);
+const evt = new SignalingStateChangeEvent("closed", "disconnected", target);
 ```
 
-Creates a new `ConnectionStateChangeEvent` object.
+Creates a new `SignalingStateChangeEvent` object.
 ### Parameters
-- `connectionState` - the state that the connection changed to.
+- `signalingState` - the state that the signaling process changed to.
 - `reason` - the reason that the connection state changed.
 - `target` - the object that the event is targeting.
 
 ## Properties
-### connectionState
+### signalingState
 #### Usage
 ```js
-const evt = new ConnectionStateChangeEvent("closed", "disconnected", target);
-const state = evt.connectionState;
+const evt = new SignalingStateChangeEvent("closed", "disconnected", target);
+const state = evt.signalingState;
 // state = "closed"
 ```
 
-The state that the connection changed to.
+The state that the signaling process changed to.
 
 #### Possible Values
 - `"closed"` - the connection is not connected and not in the process of negotiation - if `reason` is set to `closed` or `reconnect-timeout`, this is a permanent condition.
@@ -34,12 +34,12 @@ The state that the connection changed to.
 ### reason
 #### Usage
 ```js
-const evt = new ConnectionStateChangeEvent("closed", "disconnected", target);
+const evt = new SignalingStateChangeEvent("closed", "disconnected", target);
 const reason = evt.reason;
 // reason = "disconnected"
 ```
 
-The reason that the connection state changed.
+The reason that the signaling state changed.
 
 #### Possible Values
 - `"init"` - the connection was (re)initiated.
