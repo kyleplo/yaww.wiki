@@ -3,6 +3,7 @@ For an introduction to YAWW, see [the README](https://github.com/kyleplo/yaww#re
 
 - [Using a Signaling Server](./Using-a-Signaling-Server)
 - [Handling Renegotiation and Reconnection](./Handling-Renegotiation-and-Reconnection)
+- [Testing](./Testing)
 
 ## YAWW Interfaces
 ### Main Interfaces
