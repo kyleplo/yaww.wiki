@@ -5,12 +5,12 @@ I've been trying to test YAWW in as many different device-browser combinations a
 
 |↓A↓ →B→|🖥️ Chrome|🖥️ Firefox|🖥️ Safari|📱 Chrome|📱 Firefox|🍎 Browser|
 |---|---|---|---|---|---|---|
-|🖥️ Chrome| ✓ | ✓ | ✓ |   |   |   |
-|🖥️ Firefox| X | ✓ | ✓ |   |   |   |
-|🖥️ Safari| ✓ | ✓ | ✓ |   |   |   |
-|📱 Chrome|   |   |   |   |   |   |
-|📱 Firefox|   |   |   |   |   |   |
-|🍎 Browser|   |   |   |   |   |   |
+|🖥️ Chrome| ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+|🖥️ Firefox| ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+|🖥️ Safari| ✓ | ✓ | ✓ | X | X | X |
+|📱 Chrome| ✓ | ✓ | X |   | ✓ | ✓ |
+|📱 Firefox| ✓ | ✓ | X | ✓ |   | ✓ |
+|🍎 Browser| ✓ | ✓ | X | ✓ | ✓ | ✓ |
 
 ✓ = works
 
