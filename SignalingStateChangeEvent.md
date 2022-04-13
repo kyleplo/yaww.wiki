@@ -52,10 +52,10 @@ The reason that the signaling state changed.
 - `"negotiation-failed"` - no valid ICE candidates could be found, indicating that the connection is impossible with the current configuration and network conditions.
 - `"local-internal-opened"` - the local internal data channel has been opened, indicating that negotiation has been completed.
 - `"local-internal-closed"` - the local internal data channel has been closed, indicating that the connection is no longer connected.
-- `"local-internal-timeout"` - no communication has occurred over the local internal data channel within the configured timeout, indicating that the connection is no longer connection.
+- `"local-internal-timeout"` - no communication has occurred over the local internal data channel within the configured timeout, indicating that the connection is no longer connected.
 - `"remote-internal-opened"` - the remote internal data channel has been opened, indicating that the negotiation has been completed.
 - `"remote-internal-closed"` - the remote internal data channel has been closed, indicating that the connection is no longer connected.
-- `"remote-internal-timeout"` - no communication has occurred over the local internal data channel within the configured timeout, indicating that the connection is no longer connection.
+- `"remote-internal-timeout"` - no communication has occurred over the local internal data channel within the configured timeout, indicating that the connection is no longer connected.
 - `"reconnection"` - the connection has been disconnected unintentionally and is trying to reconnect.
 - `"reconnect-timeout"` - reconnection has not occurred within the configured timeout, indicating that the other end of the connection is no longer reachable.
 - `"disconnected"` - the browser has detected that the connection is no longer connected.
