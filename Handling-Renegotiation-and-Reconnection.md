@@ -33,7 +33,7 @@ YAWW automatically detects when reconnection is needed, and begins it automatica
 ```js
 const conn = new Connection({
   reconnectDelay: 1000,// time in milliseconds after disconnection before reconnection is attempted
-  reconnectTimeout: 5000 // time in milliseconds until the connection is considered permanently closed
+  connectTimeout: 5000 // time in milliseconds before the (re)connection is considered to have failed
 });
 ```
 - Not Re-adding Streams - YAWW will automatically recreate any existing data channels when reconnection occurs, but as streams are used in countless different ways, they are not automatically re-added. You can use `Connection`'s `beforenegotiate` event to know when streams should be added without triggering renegotiation. Make sure that the other end of the connection can also receive the re-added streams appropriately.
