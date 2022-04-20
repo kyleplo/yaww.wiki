@@ -6,10 +6,10 @@
 const conn = new Connection({
   rtc: {...},
   pingInterval: 1000,
+  connectTimeout: 5000,
   disconnectTimeout: 1500,
   negotiateOverDataChannel: true,
   reconnectDelay: 1000,
-  reconnectTimeout: 5000
 });
 ```
 Creates a new `Connection` object.
@@ -17,10 +17,10 @@ Creates a new `Connection` object.
 `configuration` - configuration object - optional
 - `rtc` - configuration to be passed into the internal `RTCPeerConnection`. See [the `RTCPeerConnection` constructor](https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection/RTCPeerConnection) for a description.
 - `pingInterval` - time in milliseconds between checking ping time between clients - defaults to 1000 (1 second).
-- `disconnectTimeout` - time in milliseconds that the connection will wait before automatically closing the connection, effectively the maximum ping time before the connection closes - defaults to 1500 (1.5 seconds).
+- `disconnectTimeout` - time in milliseconds that the connection will wait before automatically closing the connection, effectively the maximum ping time before the connection closes - defaults to 1500 (1.5 seconds) - can be disabled entirely by setting to `Infinity`.
+- `connectTimeout` - the maximum amount of time to allow for signaling - defaults to 5000 (5 seconds), may need to be increased for slowing signaling servers - can be disabled entirely by setting to `Infinity`.
 - `negotiateOverDataChannel` - allows the sending of signaling messages over the internal data channel if it is open - events will not be fired for signals handled by this - defaults to true.
 - `reconnectDelay` - time in milliseconds between disconnection and attempting to reconnect - defaults to 1000 (1 second), may need to be increased for slower signaling servers.
-- `reconnectTimeout` - time in milliseconds between disconnection and declaring the connection permanently closed - defaults to 5000 (5 seconds), may need to be increased for slowing signaling servers.
 
 ## Static Methods
 ### generateRandomId
