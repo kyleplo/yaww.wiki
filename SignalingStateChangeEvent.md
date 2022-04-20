@@ -24,7 +24,7 @@ const state = evt.signalingState;
 The state that the signaling process changed to.
 
 #### Possible Values
-- `"closed"` - the connection is not connected and not in the process of negotiation - if `reason` is set to `closed` or `reconnect-timeout`, this is a permanent condition.
+- `"closed"` - the connection is not connected and not in the process of negotiation - if `reason` is set to `closed` or `connect-timeout`, this is a permanent condition.
 - `"awaiting-offer"` - the connection is waiting for an offer, either created using [`offer`](./Connection#offer) or received using [`receiveOffer`](./Connection#receiveoffer).
 - `"awaiting-answer"` - the connection is waiting for an answer to be received using [`receiveAnswer`](./Connection#receiveanswer).
 - `"negotiating"` - the connection is waiting for enough ICE candidates to be exchanged for a successful connection.
@@ -56,7 +56,7 @@ The reason that the signaling state changed.
 - `"remote-internal-opened"` - the remote internal data channel has been opened, indicating that the negotiation has been completed.
 - `"remote-internal-closed"` - the remote internal data channel has been closed, indicating that the connection is no longer connected.
 - `"remote-internal-timeout"` - no communication has occurred over the local internal data channel within the configured timeout, indicating that the connection is no longer connected.
+- `"connect-timeout"` - connection has not occurred within the configured timeout.
 - `"reconnection"` - the connection has been disconnected unintentionally and is trying to reconnect.
-- `"reconnect-timeout"` - reconnection has not occurred within the configured timeout, indicating that the other end of the connection is no longer reachable.
 - `"disconnected"` - the browser has detected that the connection is no longer connected.
 - `"closed"` - the connection has been closed intentionally.
