@@ -16,10 +16,10 @@ conn.addEventListener("signal", e => {
 });
 ```
 
-The [RTCSessionDescription](https://developer.mozilla.org/en-US/docs/Web/API/RTCSessionDescription) object is the actual session description that needs to be sent. In this form, it can not be sent; it needs to be converted to JSON first:
+The [RTCSessionDescription](https://developer.mozilla.org/en-US/docs/Web/API/RTCSessionDescription) object is the actual session description that needs to be sent.
 ```js
 conn.addEventListener("signal", e => {
-  sendSessionDescriptionToSignalingServer(e.signal.toJSON());
+  sendSessionDescriptionToSignalingServer(e.signal);
 });
 ```
 
@@ -42,10 +42,10 @@ conn.addEventListener("candidatediscovered", e => {
 });
 ```
 
-Similar to session descriptions, the [RTCIceCandidate](https://developer.mozilla.org/en-US/docs/Web/API/RTCIceCandidate) object is the actual ICE candidate, and it needs to be converted to JSON before sending.
+Similar to session descriptions, the [RTCIceCandidate](https://developer.mozilla.org/en-US/docs/Web/API/RTCIceCandidate) object is the actual ICE candidate.
 ```js
 conn.addEventListener("candidatediscovered", e => {
-  sendIceCandidateToSignalingServer(e.candidate.toJSON());
+  sendIceCandidateToSignalingServer(e.candidate);
 });
 ```
 
