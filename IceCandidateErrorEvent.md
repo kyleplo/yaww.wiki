@@ -29,7 +29,7 @@ const errorCode = evt.errorCode;
 // errorCode = 701
 ```
 
-The error code involved in the error.
+The error code for the error.
 
 #### Possible Values
 - `701` - indicates that no specified STUN or TURN server can be reached.
@@ -43,7 +43,7 @@ const errorText = evt.errorText;
 // errorText = "..."
 ```
 
-The error text returned by the STUN server or the browser if no STUN or TURN server can be reached.
+The error text returned by the server, or returned by the browser if no STUN or TURN server can be reached.
 
 ### port
 #### Usage
@@ -60,7 +60,7 @@ The port of the server involved in the error, if any.
 ```js
 const evt = new PingChangeEvent(error);
 const url = evt.url;
-// url = "stun:..."
+// url = "stun:..." or "turn:..."
 ```
 
 The URL of the server involved in the error, if any.
