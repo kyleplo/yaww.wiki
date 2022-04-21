@@ -50,7 +50,6 @@ The reason that the signaling state changed.
 - `"negotiating"` - the negotiation of ICE candidates has begun.
 - `"negotiation-finished"` - the negotiation processes has completed.
 - `"negotiation-failed"` - no valid ICE candidates could be found, indicating that the connection is impossible with the current configuration and network conditions.
-- `"stun-turn-failed"` - the STUN or TURN server specified cannot be used. Use an [`IceCandidateErrorEvent`](./IceCandidateErrorEvent) for details about the error.
 - `"local-internal-opened"` - the local internal data channel has been opened, indicating that negotiation has been completed.
 - `"local-internal-closed"` - the local internal data channel has been closed, indicating that the connection is no longer connected.
 - `"local-internal-timeout"` - no communication has occurred over the local internal data channel within the configured timeout, indicating that the connection is no longer connected.
