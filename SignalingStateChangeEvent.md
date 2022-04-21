@@ -24,7 +24,7 @@ const state = evt.signalingState;
 The state that the signaling process changed to.
 
 #### Possible Values
-- `"closed"` - the connection is not connected and not in the process of negotiation - if `reason` is set to `closed` or `connect-timeout`, this is a permanent condition.
+- `"closed"` - the connection is not connected and not in the process of negotiation.
 - `"awaiting-offer"` - the connection is waiting for an offer, either created using [`offer`](./Connection#offer) or received using [`receiveOffer`](./Connection#receiveoffer).
 - `"awaiting-answer"` - the connection is waiting for an answer to be received using [`receiveAnswer`](./Connection#receiveanswer).
 - `"negotiating"` - the connection is waiting for enough ICE candidates to be exchanged for a successful connection.
@@ -50,6 +50,7 @@ The reason that the signaling state changed.
 - `"negotiating"` - the negotiation of ICE candidates has begun.
 - `"negotiation-finished"` - the negotiation processes has completed.
 - `"negotiation-failed"` - no valid ICE candidates could be found, indicating that the connection is impossible with the current configuration and network conditions.
+- `"stun-turn-failed"` - the STUN or TURN server specified cannot be used. Use an [`IceCandidateErrorEvent`](./IceCandidateErrorEvent) for details about the error.
 - `"local-internal-opened"` - the local internal data channel has been opened, indicating that negotiation has been completed.
 - `"local-internal-closed"` - the local internal data channel has been closed, indicating that the connection is no longer connected.
 - `"local-internal-timeout"` - no communication has occurred over the local internal data channel within the configured timeout, indicating that the connection is no longer connected.
@@ -60,3 +61,13 @@ The reason that the signaling state changed.
 - `"reconnection"` - the connection has been disconnected unintentionally and is trying to reconnect.
 - `"disconnected"` - the browser has detected that the connection is no longer connected.
 - `"closed"` - the connection has been closed intentionally.
+
+### fatal
+#### Usage
+```js
+const evt = new SignalingStateChangeEvent("closed", "connect-timeout", target);
+const fatal = evt.fatal;
+// fatal = true
+```
+
+Whether the signaling state change indicates a fatal connection error.
