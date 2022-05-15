@@ -12,6 +12,19 @@ Creates a new `SignalingStateChangeEvent` object.
 - `reason` - the reason that the connection state changed.
 - `target` - the object that the event is targeting.
 
+## Static Properties
+### fatalReasons
+#### Usage
+```js
+const fatalReasons = SignalingStateChangeEvent.fatalReasons;
+// fatalReasons = ["negotiation-failed", "connect-timeout", "closed"]
+```
+
+The `reason` values that are considered fatal and will set the `fatal` property to `true`.
+
+#### Possible Values
+- An `Array` containing the `reason` values that are considered fatal
+
 ## Properties
 ### signalingState
 #### Usage
@@ -70,3 +83,7 @@ const fatal = evt.fatal;
 ```
 
 Whether the signaling state change indicates a fatal connection error.
+
+#### Possible Values
+- `true` - the signaling state change indicates a fatal connection error.
+- `false` - the signaling state change does not indicate a fatal connection error.
